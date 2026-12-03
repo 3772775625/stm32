@@ -44,5 +44,8 @@ void PWM_SetPrescaler(uint16_t Prescaler)
        TIM_PrescalerConfig(TIM2,Prescaler,TIM_PSCReloadMode_Immediate);
 }
 
-
+void TIM2_IRQHandler(void)
+{
+	
+}
 

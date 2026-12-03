@@ -50,3 +50,4 @@ uint32_t IC_GetDuty(void)
        return (TIM_GetCapture2(TIM3)+1)*100/(TIM_GetCapture1(TIM3)+1);
 }
 
+
