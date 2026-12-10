@@ -1,28 +1,28 @@
 #include "stm32f10x.h"                  // Device header
 #include "Delay.h"
-#include "Serial.h"
 #include "OLED.h"
-#include "LED.h"
+#include "MPU6050.h"
 
-uint8_t RxData;
 
 int main(void)
 {
+	uint8_t ID;
+	int16_t AX,AY,AZ,GX,GY,GZ;
 	OLED_Init();
-	OLED_ShowString(1,1,"RxDate:");
-	Serial_Init();
-    Serial_SendByte('A');
+	MPU6050_Init();
+	ID=MPU6050_GetID();
+	OLED_ShowString(1,1,"ID:");
+	OLED_ShowHexNum(1,4,ID,2);
 	
-	
-	LED_Init();
 	
 	while (1)
 	{		
-		if(Serial_GetRxFlag()==1)
-		{
-			RxData=Serial_GetRxData();
-			Serial_SendByte(RxData);
-			OLED_ShowHexNum(1,8,RxData,2);
-		}
+		MPU6050_GetData(&AX,&AY,&AZ,&GX,&GY,&GZ);
+        OLED_ShowSignedNum(2,1,AX,5);
+	    OLED_ShowSignedNum(3,1,AY,5);
+	    OLED_ShowSignedNum(4,1,AZ,5);
+	    OLED_ShowSignedNum(2,8,GX,5);
+	    OLED_ShowSignedNum(3,8,GY,5);
+	    OLED_ShowSignedNum(4,8,GZ,5);
 	}	
 } 
